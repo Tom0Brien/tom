@@ -23,10 +23,6 @@
   1280,
   720
  ],
- "/media/urdf-visualizer.mp4": [
-  1280,
-  720
- ],
  "/media/urdf.mp4": [
   1280,
   720
@@ -115,21 +111,9 @@
   1600,
   1099
  ],
- "/media/tinympc.webp": [
-  1600,
-  912
- ],
  "/media/tinyode.webp": [
   1024,
   1024
- ],
- "/media/tinyrobotics.webp": [
-  1024,
-  1024
- ],
- "/media/urdf-visualizer.webp": [
-  1280,
-  720
  ],
  "/media/urdf.webp": [
   1280,
