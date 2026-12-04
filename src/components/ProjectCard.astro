@@ -1,0 +1,105 @@
+---
+import type { Project } from "../lib/site";
+import { isVideo, previewOf, year } from "../lib/site";
+
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+
+const { project, eager = false } = Astro.props;
+const { title, description, media, date } = project.data;
+const thumb = media ? media.replace(/\.(mp4|webp|png|jpg)$/, "-card.webp") : undefined;
+---
+
+<a href={`/projects/${project.id}/`} class="card">
+  {
+    thumb && (
+      <div class="frame">
+        <img
+          src={thumb}
+          alt=""
+          width="800"
+          height="450"
+          loading={eager ? "eager" : "lazy"}
+          fetchpriority={eager ? "high" : "auto"}
+          decoding="async"
+        />
+        {isVideo(media) && (
+          <video data-src={previewOf(media!)} muted loop playsinline preload="none" aria-hidden="true" />
+        )}
+      </div>
+    )
+  }
+  <div class="meta">
+    <h3>{title}</h3>
+    {date && <span class="muted">{year(date)}</span>}
+  </div>
+  <p class="muted">{description}</p>
+</a>
+
+<style>
+  .card {
+    display: block;
+    text-decoration: none;
+  }
+  .frame video {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .card.playing .frame video {
+    opacity: 1;
+  }
+  .frame img {
+    transition: transform 0.4s ease;
+  }
+  .card:hover .frame img {
+    transform: scale(1.015);
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .meta span {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  p {
+    margin: 4px 0 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  // Play a short, lightweight preview clip on hover (pointer devices only).
+  // Nothing is downloaded until the first hover.
+  if (window.matchMedia("(hover: hover)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<HTMLAnchorElement>(".card").forEach((card) => {
+      const video = card.querySelector<HTMLVideoElement>("video[data-src]");
+      if (!video) return;
+      card.addEventListener("mouseenter", () => {
+        if (!video.src) video.src = video.dataset.src!;
+        video.play().then(() => card.classList.add("playing")).catch(() => {});
+      });
+      card.addEventListener("mouseleave", () => {
+        video.pause();
+        card.classList.remove("playing");
+      });
+    });
+  }
+</script>

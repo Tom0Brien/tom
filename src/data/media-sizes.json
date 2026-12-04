@@ -1,0 +1,182 @@
+{
+ "/media/beijing_quick.mp4": [
+  1280,
+  720
+ ],
+ "/media/localisation.mp4": [
+  1280,
+  480
+ ],
+ "/media/nmpc.mp4": [
+  768,
+  432
+ ],
+ "/media/odometry.mp4": [
+  1280,
+  480
+ ],
+ "/media/policycem.mp4": [
+  1280,
+  720
+ ],
+ "/media/robocup.mp4": [
+  1280,
+  720
+ ],
+ "/media/urdf-visualizer.mp4": [
+  1280,
+  720
+ ],
+ "/media/urdf.mp4": [
+  1280,
+  720
+ ],
+ "/media/vslam.mp4": [
+  1280,
+  720
+ ],
+ "/media/walk.mp4": [
+  1280,
+  1080
+ ],
+ "/media/yolo.mp4": [
+  1280,
+  480
+ ],
+ "/media/AsymptoticStability.webp": [
+  294,
+  271
+ ],
+ "/media/FK.webp": [
+  928,
+  667
+ ],
+ "/media/LaSelle.webp": [
+  387,
+  334
+ ],
+ "/media/Stability.webp": [
+  542,
+  274
+ ],
+ "/media/beijing_quick.webp": [
+  1280,
+  720
+ ],
+ "/media/field_line_map.webp": [
+  1256,
+  890
+ ],
+ "/media/field_line_points.webp": [
+  1046,
+  794
+ ],
+ "/media/fixed_base.webp": [
+  948,
+  638
+ ],
+ "/media/joints.webp": [
+  414,
+  257
+ ],
+ "/media/localisation.webp": [
+  1280,
+  480
+ ],
+ "/media/nmpc.webp": [
+  768,
+  432
+ ],
+ "/media/nusight.webp": [
+  1176,
+  781
+ ],
+ "/media/odometry.webp": [
+  1280,
+  480
+ ],
+ "/media/onshape-to-urdf.webp": [
+  894,
+  125
+ ],
+ "/media/onshape.webp": [
+  601,
+  1027
+ ],
+ "/media/policycem.webp": [
+  1280,
+  720
+ ],
+ "/media/robocup.webp": [
+  1280,
+  720
+ ],
+ "/media/spaces.webp": [
+  1600,
+  1099
+ ],
+ "/media/tinympc.webp": [
+  1600,
+  912
+ ],
+ "/media/tinyode.webp": [
+  1024,
+  1024
+ ],
+ "/media/tinyrobotics.webp": [
+  1024,
+  1024
+ ],
+ "/media/urdf-visualizer.webp": [
+  1280,
+  720
+ ],
+ "/media/urdf.webp": [
+  1280,
+  720
+ ],
+ "/media/vision-balls-goals.webp": [
+  350,
+  280
+ ],
+ "/media/vision-green-horizon-balls-detections.webp": [
+  350,
+  285
+ ],
+ "/media/visual-mesh-grid.webp": [
+  300,
+  240
+ ],
+ "/media/vslam.webp": [
+  1280,
+  720
+ ],
+ "/media/walk.webp": [
+  1280,
+  1080
+ ],
+ "/media/webots.webp": [
+  1176,
+  781
+ ],
+ "/media/webots_urdf.webp": [
+  553,
+  592
+ ],
+ "/media/yolo.webp": [
+  1280,
+  480
+ ],
+ "/media/ExponentialStability.png": [
+  530,
+  270
+ ],
+ "/media/init.png": [
+  738,
+  1064
+ ],
+ "/media/resample.png": [
+  745,
+  1059
+ ]
+}
