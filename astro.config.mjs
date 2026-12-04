@@ -11,7 +11,7 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex, rehypeImg],
-    shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
+    shikiConfig: { theme: "github-light" },
   },
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
 });

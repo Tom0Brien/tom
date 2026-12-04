@@ -38,31 +38,29 @@ const links = [
   </Fragment>
 
   <article>
-    <header class="wrap narrow intro">
-      <a href="/#projects" class="text-link back"><Icon name="arrow-left" />All projects</a>
-      <h1>{title}</h1>
-      <p class="lede">{description}</p>
-      <div class="row">
-        {date && <span class="muted">{year(date)}</span>}
-        {
-          links.length > 0 && (
-            <div class="links-row">
-              {links.map((l) => (
-                <a class="pill" href={l.href} target="_blank" rel="noopener">
-                  <Icon name={l.icon} />
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          )
-        }
+    <header class="wrap intro">
+      <a href="/#work" class="btn btn-ghost btn-sm back"><Icon name="arrow-left" />All work</a>
+      <div class="intro-grid">
+        <h1>{title}</h1>
+        <div class="intro-side">
+          <p class="lede">{description}</p>
+          <div class="row">
+            {date && <span class="year">{year(date)}</span>}
+            {links.map((l) => (
+              <a class="btn btn-ghost btn-sm" href={l.href} target="_blank" rel="noopener">
+                <Icon name={l.icon} />
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </header>
 
     {
       media && (
         <div class="wrap hero-media">
-          <div class="frame" style={`aspect-ratio: ${ratio}; max-width: calc(80vh * ${dims ? dims[0] / dims[1] : 16 / 9})`}>
+          <div class="frame" style={`aspect-ratio: ${ratio}; max-width: calc(78vh * ${dims ? dims[0] / dims[1] : 16 / 9})`}>
             {isVideo(media) ? (
               <video
                 src={media}
@@ -86,88 +84,138 @@ const links = [
       <Content />
     </div>
 
-    <nav class="wrap narrow next">
-      <span class="muted">Next</span>
-      <a href={`/projects/${next.id}/`}>{next.data.title} →</a>
+    <nav class="wrap next" aria-label="Next project">
+      <a href={`/projects/${next.id}/`} class="next-card">
+        <span class="muted">Next project</span>
+        <span class="next-title">{next.data.title}</span>
+        <span class="next-go"><Icon name="arrow-up-right" /></span>
+      </a>
     </nav>
   </article>
 </Base>
 
 <style>
   .intro {
-    padding-top: 32px;
-    padding-bottom: 32px;
+    padding-top: 28px;
+    padding-bottom: 40px;
   }
   .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    margin-bottom: 28px;
+    margin-bottom: 36px;
   }
-  .back :global(svg) {
+  .back :global(svg),
+  .row :global(svg) {
     width: 15px;
     height: 15px;
   }
+  .intro-grid {
+    display: grid;
+    gap: 24px 64px;
+    align-items: end;
+  }
+  @media (min-width: 960px) {
+    .intro-grid {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
   h1 {
-    font-size: clamp(30px, 5vw, 40px);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    font-weight: 650;
-    margin: 0 0 14px;
+    font-size: clamp(40px, 6.4vw, 84px);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    font-weight: 600;
+    margin: 0;
   }
   .lede {
     font-size: 18px;
-    color: var(--muted);
-    margin: 0 0 22px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 20px;
   }
   .row {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 8px;
+  }
+  .year {
     font-size: 14px;
+    color: var(--muted);
     font-variant-numeric: tabular-nums;
+    margin-right: 8px;
   }
   .hero-media {
-    max-width: 960px;
-    margin-bottom: 48px;
+    margin-bottom: clamp(48px, 7vw, 88px);
   }
   .hero-media .frame {
     margin: 0 auto;
+    border-radius: var(--r-lg);
   }
   .next {
-    margin-top: 72px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 15px;
+    margin-top: clamp(72px, 10vw, 120px);
   }
-  .next a {
+  .next-card {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    padding: clamp(28px, 4vw, 44px);
+    background: var(--sage);
+    border-radius: 56px 56px 56px 14px;
     text-decoration: none;
-    font-weight: 500;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .next a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .next-card:hover {
+    transform: translateY(-3px);
+  }
+  .next-title {
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+    padding-right: 64px;
+  }
+  .next-go {
+    position: absolute;
+    right: clamp(28px, 4vw, 44px);
+    top: 50%;
+    translate: 0 -50%;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: var(--paper);
+    transition: transform 0.3s;
+  }
+  .next-go :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  .next-card:hover .next-go {
+    transform: rotate(45deg);
   }
 
   /* Article body */
   .prose {
-    font-size: 16.5px;
+    font-size: 17px;
     line-height: 1.75;
+    color: var(--ink-2);
   }
   .prose :global(> :first-child) {
     margin-top: 0;
   }
   .prose :global(h1),
+  .prose :global(h2),
+  .prose :global(h3),
+  .prose :global(h4),
+  .prose :global(strong) {
+    color: var(--ink);
+  }
+  .prose :global(h1),
   .prose :global(h2) {
-    font-size: 22px;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-    font-weight: 620;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 600;
     margin: 2.2em 0 0.6em;
   }
   .prose :global(h3) {
@@ -197,7 +245,7 @@ const links = [
   }
   .prose :global(a) {
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent);
     text-underline-offset: 3px;
   }
   .prose :global(a:hover) {
@@ -209,8 +257,7 @@ const links = [
   .prose :global(img) {
     height: auto;
     margin: 1.8em auto;
-    border-radius: 8px;
-    border: 1px solid var(--line);
+    border-radius: var(--r-md);
     background: #fff;
   }
   .prose :global(hr) {
@@ -228,15 +275,13 @@ const links = [
     font-size: 0.88em;
     padding: 0.15em 0.35em;
     border-radius: 5px;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
+    background: var(--surface);
   }
   .prose :global(pre) {
     font-size: 13.5px;
     line-height: 1.6;
     padding: 16px 18px;
-    border-radius: 8px;
-    border: 1px solid var(--line);
+    border-radius: var(--r-md);
     overflow-x: auto;
     margin: 1.5em 0;
   }
@@ -264,12 +309,4 @@ const links = [
     padding: 4px 0;
   }
 
-  /* Dual-theme code highlighting from Shiki */
-  @media (prefers-color-scheme: dark) {
-    .prose :global(.astro-code),
-    .prose :global(.astro-code span) {
-      color: var(--shiki-dark) !important;
-      background-color: var(--shiki-dark-bg) !important;
-    }
-  }
 </style>

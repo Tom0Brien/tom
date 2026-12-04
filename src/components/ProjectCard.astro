@@ -1,26 +1,26 @@
 ---
 import type { Project } from "../lib/site";
 import { isVideo, previewOf, year } from "../lib/site";
+import Icon from "./Icon.astro";
 
 interface Props {
   project: Project;
+  size?: "lg" | "md" | "sm";
   eager?: boolean;
 }
 
-const { project, eager = false } = Astro.props;
-const { title, description, media, date } = project.data;
-const thumb = media ? media.replace(/\.(mp4|webp|png|jpg)$/, "-card.webp") : undefined;
+const { project, size = "sm", eager = false } = Astro.props;
+const { title, description, media, date, paper } = project.data;
+const thumb = media ? media.replace(/\.(mp4|webp|png|jpg)$/, size === "lg" ? ".webp" : "-card.webp") : undefined;
 ---
 
-<a href={`/projects/${project.id}/`} class="card">
+<a href={`/projects/${project.id}/`} class:list={["card", `card-${size}`]}>
   {
     thumb && (
       <div class="frame">
         <img
           src={thumb}
           alt=""
-          width="800"
-          height="450"
           loading={eager ? "eager" : "lazy"}
           fetchpriority={eager ? "high" : "auto"}
           decoding="async"
@@ -31,57 +31,138 @@ const thumb = media ? media.replace(/\.(mp4|webp|png|jpg)$/, "-card.webp") : und
       </div>
     )
   }
-  <div class="meta">
+  <div class="body">
+    <div class="meta">
+      {date && <span>{year(date)}</span>}
+      {paper && <span class="tag">Paper</span>}
+    </div>
     <h3>{title}</h3>
-    {date && <span class="muted">{year(date)}</span>}
+    <p>{description}</p>
+    <span class="go" aria-hidden="true"><Icon name="arrow-up-right" /></span>
   </div>
-  <p class="muted">{description}</p>
 </a>
 
 <style>
   .card {
-    display: block;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    background: var(--card);
+    border-radius: var(--r-lg);
     text-decoration: none;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -24px rgba(40, 32, 20, 0.35);
   }
   .frame video {
     opacity: 0;
-    transition: opacity 0.25s;
+    transition: opacity 0.3s;
   }
   .card.playing .frame video {
     opacity: 1;
   }
-  .frame img {
-    transition: transform 0.4s ease;
-  }
-  .card:hover .frame img {
-    transform: scale(1.015);
+  .body {
+    position: relative;
+    padding: 14px 14px 16px;
   }
   .meta {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    margin-top: 14px;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 6px;
+  }
+  .tag {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--sage);
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 520;
   }
   h3 {
-    font-size: 16px;
-    font-weight: 600;
     margin: 0;
-    letter-spacing: -0.01em;
-  }
-  .meta span {
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
+    font-size: 19px;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    padding-right: 40px;
   }
   p {
-    margin: 4px 0 0;
+    margin: 6px 0 0;
     font-size: 14.5px;
     line-height: 1.55;
+    color: var(--muted);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+  .go {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    transition: background 0.2s, color 0.2s, transform 0.3s;
+  }
+  .go :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .card:hover .go {
+    background: var(--ink);
+    color: var(--paper);
+    transform: rotate(45deg);
+  }
+
+  /* Large: media beside text on desktop */
+  .card-lg .frame {
+    aspect-ratio: 16 / 9;
+  }
+  .card-lg h3 {
+    font-size: clamp(24px, 2.6vw, 34px);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .card-lg p {
+    font-size: 16px;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    margin-top: 12px;
+  }
+  @media (min-width: 900px) {
+    .card-lg {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 0;
+    }
+    .card-lg .body {
+      padding: 28px 28px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .card-lg .go {
+      top: 28px;
+      right: 28px;
+    }
+  }
+
+  .card-md h3 {
+    font-size: 23px;
+    letter-spacing: -0.025em;
   }
 </style>
 
