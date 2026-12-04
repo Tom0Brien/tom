@@ -9,6 +9,7 @@ export const SITE = {
   github: "https://github.com/Tom0Brien",
   linkedin: "https://www.linkedin.com/in/thomas-o-brien-47078b165/",
   cv: "/CV.pdf",
+  scholar: "https://scholar.google.com/citations?user=lz3DFZoAAAAJ&hl=en",
 };
 
 export type Project = CollectionEntry<"projects">;

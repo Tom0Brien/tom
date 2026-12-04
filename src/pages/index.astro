@@ -94,7 +94,8 @@ const affiliations = ["University of Newcastle", "NUbots", "LAAS-CNRS", "PRISMA 
   <section id="papers" class="wrap block papers-block">
     <div class="block-head sticky">
       <h2 class="h-section">Papers</h2>
-      <p class="muted">Peer-reviewed work and preprints. Full list in my <a class="text-link" href={SITE.cv} target="_blank" rel="noopener">CV</a>.</p>
+      <p class="muted">Peer-reviewed work and preprints.</p>
+      <a class="btn btn-ghost btn-sm" href={SITE.scholar} target="_blank" rel="noopener">Google Scholar <Icon name="arrow-up-right" /></a>
     </div>
     <ul class="papers">
       {
@@ -132,6 +133,7 @@ const affiliations = ["University of Newcastle", "NUbots", "LAAS-CNRS", "PRISMA 
         <div class="cta-links">
           <a class="text-link" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
           <a class="text-link" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="text-link" href={SITE.scholar} target="_blank" rel="noopener">Scholar</a>
         </div>
       </div>
       <svg class="blob" viewBox="0 0 200 200" aria-hidden="true">
@@ -325,6 +327,10 @@ const affiliations = ["University of Newcastle", "NUbots", "LAAS-CNRS", "PRISMA 
     justify-content: space-between;
     gap: 12px 40px;
     margin-bottom: 36px;
+  }
+  .block-head :global(.btn svg) {
+    width: 14px;
+    height: 14px;
   }
   .block-head p {
     margin: 0;
