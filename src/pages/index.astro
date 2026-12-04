@@ -20,10 +20,10 @@ const affiliations = ["University of Newcastle", "NUbots", "LAAS-CNRS", "PRISMA 
 <Base>
   <!-- Hero -->
   <section class="wrap hero">
-    <div class="hero-text">
-      <span class="eyebrow"><span class="dot"></span>Robotics PhD · University of Newcastle</span>
-      <h1>Tom O'Brien</h1>
-      <div class="hero-side">
+    <div class="hero-top">
+      <div class="hero-text">
+        <span class="eyebrow"><span class="dot"></span>Robotics PhD · University of Newcastle</span>
+        <h1>Tom O'Brien</h1>
         <p>
           I work on control and state estimation for humanoid robots: locomotion, manipulation and model
           predictive control, tested on real hardware with the NUbots RoboCup team.
@@ -33,6 +33,15 @@ const affiliations = ["University of Newcastle", "NUbots", "LAAS-CNRS", "PRISMA 
           <a href={SITE.cv} target="_blank" rel="noopener" class="btn btn-ghost">CV <Icon name="arrow-up-right" /></a>
         </div>
       </div>
+      <figure class="portrait">
+        <img
+          src="/media/tom.webp"
+          alt="Tom O'Brien at the World Humanoid Robot Games in Beijing"
+          width="960"
+          height="1280"
+          fetchpriority="high"
+        />
+      </figure>
     </div>
 
     <div class="hero-media">
@@ -158,31 +167,54 @@ const affiliations = ["University of Newcastle", "NUbots", "LAAS-CNRS", "PRISMA 
   .hero {
     padding-top: clamp(32px, 6vw, 72px);
   }
+  .hero-top {
+    display: grid;
+    gap: 40px;
+    align-items: end;
+  }
+  @media (min-width: 860px) {
+    .hero-top {
+      grid-template-columns: 1.5fr 1fr;
+      gap: 56px;
+    }
+  }
   h1 {
-    font-size: clamp(46px, 8.6vw, 112px);
+    font-size: clamp(46px, 8vw, 104px);
     line-height: 0.95;
     letter-spacing: -0.05em;
     font-weight: 600;
     margin: 22px 0 0;
   }
-  .hero-text {
-    display: grid;
-    gap: 0;
-  }
-  .hero-side {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px 48px;
-    margin-top: 32px;
-  }
-  .hero-side p {
+  .hero-text p {
     font-size: 18px;
     line-height: 1.55;
     color: var(--ink-2);
     max-width: 520px;
+    margin: 28px 0 28px;
+  }
+  .portrait {
+    position: relative;
     margin: 0;
+    aspect-ratio: 4 / 5;
+    width: min(100%, 440px);
+    justify-self: end;
+    overflow: hidden;
+    border-radius: 120px 120px 28px 28px;
+    background: var(--sky);
+  }
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+    transform: scale(1.35);
+    transform-origin: 50% 52%;
+  }
+  @media (max-width: 859px) {
+    .portrait {
+      justify-self: start;
+      width: min(100%, 380px);
+    }
   }
   .actions {
     display: flex;
